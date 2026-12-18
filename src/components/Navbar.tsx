@@ -1,25 +1,48 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
-
-const links = [
-  { href: "/", label: "Home" },
-  { href: "/shop", label: "Shop" },
-  { href: "/login", label: "Login" },
-  { href: "/register", label: "Register" },
-];
+import toast from "react-hot-toast";
+import { authClient } from "@/lib/auth-client";
+import { dashboardPath } from "@/lib/roles";
 
 export default function Navbar() {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  const router = useRouter();
+  const { data: session, isPending } = authClient.useSession();
+  const user = session?.user;
+
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
+
+  const links = [
+    { href: "/", label: "Home" },
+    { href: "/shop", label: "Shop" },
+    ...(user
+      ? [{ href: dashboardPath(user.role), label: "Dashboard" }]
+      : isPending
+        ? []
+        : [
+            { href: "/login", label: "Login" },
+            { href: "/register", label: "Register" },
+          ]),
+  ];
+
+  async function handleLogout() {
+    await authClient.signOut();
+    setProfileOpen(false);
+    setMenuOpen(false);
+    toast.success("লগআউট হয়েছে");
+    router.push("/");
+    router.refresh();
+  }
 
   const items = links.map((link) => (
     <Link
       key={link.href}
       href={link.href}
-      onClick={() => setOpen(false)}
+      onClick={() => setMenuOpen(false)}
       className={`font-medium hover:text-accent ${pathname === link.href ? "text-accent" : ""}`}
     >
       {link.label}
@@ -39,19 +62,52 @@ export default function Navbar() {
           <Link href="/cart" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white">
             Cart (0)
           </Link>
+
+          {user && (
+            <div className="relative">
+              <button
+                type="button"
+                onClick={() => setProfileOpen(!profileOpen)}
+                aria-label="Profile menu"
+                aria-expanded={profileOpen}
+                className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-primary font-bold text-white"
+              >
+                {user.image ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img src={user.image} alt={user.name} className="h-full w-full object-cover" />
+                ) : (
+                  user.name.charAt(0).toUpperCase()
+                )}
+              </button>
+              {profileOpen && (
+                <div className="absolute right-0 mt-2 w-56 rounded-xl border border-primary/10 bg-white p-3 shadow-lg">
+                  <p className="truncate font-semibold">{user.name}</p>
+                  <p className="truncate text-sm text-ink/60">{user.email}</p>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="mt-3 w-full rounded-full bg-accent px-4 py-2 text-sm font-semibold text-white"
+                  >
+                    Logout
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
           <button
             type="button"
             className="text-2xl md:hidden"
             aria-label="Menu"
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(!menuOpen)}
           >
-            {open ? "✕" : "☰"}
+            {menuOpen ? "✕" : "☰"}
           </button>
         </div>
       </nav>
 
-      {open && <div className="flex flex-col gap-4 px-4 pb-4 md:hidden">{items}</div>}
+      {menuOpen && <div className="flex flex-col gap-4 px-4 pb-4 md:hidden">{items}</div>}
     </header>
   );
 }
