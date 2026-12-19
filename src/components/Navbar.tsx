@@ -6,10 +6,12 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
 import { dashboardPath } from "@/lib/roles";
+import { useCart } from "@/context/CartContext";
 
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
+  const { count } = useCart();
   const { data: session, isPending } = authClient.useSession();
   const user = session?.user;
 
@@ -59,8 +61,8 @@ export default function Navbar() {
         <div className="hidden items-center gap-8 md:flex">{items}</div>
 
         <div className="flex items-center gap-3">
-          <Link href="/cart" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white">
-            Cart (0)
+          <Link href="/dashboard/customer/cart" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white">
+            Cart ({count})
           </Link>
 
           {user && (
