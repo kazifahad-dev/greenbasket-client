@@ -9,6 +9,8 @@ export type CartItem = {
   image: string;
   unit: string;
   price: number;
+  regularPrice: number;
+  storeId: string;
   storeName: string;
   stock: number;
   quantity: number;
@@ -88,6 +90,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
           image: product.image,
           unit: product.unit,
           price: finalPrice(product),
+          regularPrice: product.price,
+          storeId: product.store?._id ?? "",
           storeName: product.store?.name ?? "",
           stock: product.stock,
           quantity: 1,
