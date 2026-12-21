@@ -21,7 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${body.variable} ${display.variable}`}>
       <body className="flex min-h-screen flex-col font-sans antialiased">
         <CartProvider>
-          <Suspense fallback={<div className="h-18.25px" />}>
+          <Suspense fallback={<div className="h-[73px]" />}>
             <Navbar />
           </Suspense>
           <main className="flex-1">{children}</main>
