@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import { Toaster } from "react-hot-toast";
 import { CartProvider } from "@/context/CartContext";
 import ChatWidget from "@/components/ChatWidget";
+import { Suspense } from "react";
 import "./globals.css";
 
 const body = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-body" });
@@ -19,8 +20,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${body.variable} ${display.variable}`}>
       <body className="flex min-h-screen flex-col font-sans antialiased">
-                <CartProvider>
-          <Navbar />
+        <CartProvider>
+          <Suspense fallback={<div className="h-18.25px" />}>
+            <Navbar />
+          </Suspense>
           <main className="flex-1">{children}</main>
           <Footer />
           <ChatWidget />
