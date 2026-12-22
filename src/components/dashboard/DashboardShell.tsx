@@ -23,6 +23,7 @@ const menus: Record<string, { href: string; label: string }[]> = {
   admin: [
     { href: "/dashboard/admin", label: "Overview" },
     { href: "/dashboard/admin/managers", label: "Manage Store Managers" },
+    { href: "/dashboard/admin/categories", label: "Manage Categories" },
     { href: "/dashboard/admin/transactions", label: "Manage Transactions" },
     { href: "/dashboard/admin/profile", label: "Profile" },
   ],
@@ -67,9 +68,8 @@ export default function DashboardShell({ children }: { children: React.ReactNode
               <Link
                 key={item.href}
                 href={item.href}
-                className={`whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold ${
-                  active ? "bg-primary text-white" : "text-ink hover:bg-primary/10"
-                }`}
+                className={`whitespace-nowrap rounded-lg px-4 py-2 text-sm font-semibold ${active ? "bg-primary text-white" : "text-ink hover:bg-primary/10"
+                  }`}
               >
                 {item.label}
               </Link>
