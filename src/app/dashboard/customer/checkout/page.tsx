@@ -45,7 +45,9 @@ export default function CheckoutPage() {
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!PHONE.test(phone.trim())) {
+    // স্পেস ও হাইফেন বাদ দিয়ে যাচাই করা হয় (যেমন "+880 1357 091290")
+    const cleanPhone = phone.replace(/[\s-]/g, "");
+    if (!PHONE.test(cleanPhone)) {
       setPhoneError("সঠিক মোবাইল নম্বর দিন (যেমন 01712345678)");
       return;
     }
@@ -57,7 +59,7 @@ export default function CheckoutPage() {
         method: "POST",
         body: {
           items: items.map((i) => ({ productId: i.productId, quantity: i.quantity })),
-          delivery: { name: customerName, phone: phone.trim(), address },
+          delivery: { name: customerName, phone: cleanPhone, address },
           paymentMethod,
         },
       });
