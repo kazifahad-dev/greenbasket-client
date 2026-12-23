@@ -34,8 +34,8 @@ export default function AdminOverview() {
         <StatCard label="Total Products" value={s?.totalProducts} loading={loading} />
         <StatCard label="Total Orders" value={s?.totalOrders} loading={loading} />
         <StatCard label="Pending Orders" value={s?.pendingOrders} loading={loading} />
-        <StatCard label="Completed Orders" value={s?.completedOrders} loading={loading} />
-        <StatCard label="Total Sales" value={s ? `৳${s.totalSales}` : 0} loading={loading} />
+        <StatCard label="Delivered Orders" value={s?.completedOrders} loading={loading} />
+        <StatCard label="Total Revenue" value={s ? `৳${s.totalSales}` : 0} loading={loading} />
       </div>
 
       {s && <StatsCharts byStatus={s.byStatus} monthlySales={s.monthlySales} />}
