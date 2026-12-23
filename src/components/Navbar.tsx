@@ -84,8 +84,19 @@ export default function Navbar() {
         <div className="hidden items-center gap-8 md:flex">{items}</div>
 
         <div className="flex items-center gap-3">
-          <Link href="/dashboard/customer/cart" className="rounded-full bg-primary px-4 py-2 text-sm font-semibold text-white">
-            Cart ({count})
+          <Link
+            href="/dashboard/customer/cart"
+            aria-label={`Cart, ${count} items`}
+            className="relative flex h-10 w-10 items-center justify-center rounded-full bg-primary text-white"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <circle cx="9" cy="20" r="1.5" />
+              <circle cx="18" cy="20" r="1.5" />
+              <path d="M2 3h3l2.6 12.4a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6" />
+            </svg>
+            <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-accent px-1 text-xs font-bold">
+              {count}
+            </span>
           </Link>
 
           {user && (

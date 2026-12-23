@@ -34,3 +34,14 @@ summary {
 button:disabled {
   cursor: not-allowed;
 }
+
+button,
+a[class*="rounded-full"] {
+  transition: transform 0.2s, filter 0.2s, background-color 0.2s;
+}
+
+button:not(:disabled):hover,
+a[class*="rounded-full"]:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
