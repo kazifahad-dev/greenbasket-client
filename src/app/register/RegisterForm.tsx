@@ -4,7 +4,9 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import toast from "react-hot-toast";
+import AuthShell from "@/components/AuthShell";
 import GoogleButton from "@/components/GoogleButton";
+import PasswordInput from "@/components/PasswordInput";
 import { authClient } from "@/lib/auth-client";
 
 function validatePassword(password: string) {
@@ -14,6 +16,14 @@ function validatePassword(password: string) {
   return "";
 }
 
+const roles = [
+  { value: "customer", icon: "🛒", title: "Normal User", text: "Shop groceries" },
+  { value: "manager", icon: "🏪", title: "Store Manager", text: "Sell your products" },
+];
+
+const input =
+  "mt-1 w-full rounded-xl border border-primary/20 bg-white px-4 py-3 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15";
+
 export default function RegisterForm() {
   const router = useRouter();
   const params = useSearchParams();
@@ -21,19 +31,23 @@ export default function RegisterForm() {
   const safeRedirect = redirect && redirect.startsWith("/") && !redirect.startsWith("//") ? redirect : null;
 
   const [form, setForm] = useState({ name: "", email: "", image: "", password: "", role: "customer" });
-  const [passwordError, setPasswordError] = useState("");
   const [loading, setLoading] = useState(false);
 
   function update(field: string, value: string) {
     setForm((prev) => ({ ...prev, [field]: value }));
-    if (field === "password") setPasswordError(validatePassword(value));
   }
+
+  const rules = [
+    { ok: form.password.length >= 6, label: "At least 6 characters" },
+    { ok: /[A-Z]/.test(form.password), label: "One uppercase letter" },
+    { ok: /[a-z]/.test(form.password), label: "One lowercase letter" },
+  ];
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     const problem = validatePassword(form.password);
     if (problem) {
-      setPasswordError(problem);
+      toast.error(problem);
       return;
     }
 
@@ -58,54 +72,90 @@ export default function RegisterForm() {
     router.push(safeRedirect ? `/login?redirect=${encodeURIComponent(safeRedirect)}` : "/login");
   }
 
-  const input = "mt-1 w-full rounded-lg border border-primary/20 px-4 py-3 outline-none focus:border-primary";
-
   return (
-    <div className="mx-auto w-full max-w-md rounded-2xl bg-white p-8 shadow-sm">
-      <h1 className="text-3xl font-bold text-primary">Create account</h1>
-      <p className="mt-2 text-sm">Join GreenBasket as a customer or a store manager.</p>
+    <AuthShell title="Create your account" subtitle="Join GreenBasket as a customer or a store manager.">
+      <GoogleButton redirect={safeRedirect ?? "/dashboard"} />
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-        <div>
-          <label htmlFor="name" className="text-sm font-medium">Name</label>
-          <input id="name" required value={form.name} onChange={(e) => update("name", e.target.value)} className={input} />
+      <div className="my-5 flex items-center gap-3 text-xs uppercase tracking-wide text-ink/50">
+        <span className="h-px flex-1 bg-primary/15" />
+        or sign up with email
+        <span className="h-px flex-1 bg-primary/15" />
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <fieldset>
+          <legend className="text-sm font-medium">I want to join as</legend>
+          <div className="mt-2 grid grid-cols-2 gap-3">
+            {roles.map((r) => (
+              <button
+                key={r.value}
+                type="button"
+                onClick={() => update("role", r.value)}
+                aria-pressed={form.role === r.value}
+                className={`rounded-xl border-2 p-3 text-left transition ${
+                  form.role === r.value ? "border-primary bg-primary/5" : "border-primary/15 hover:border-primary/40"
+                }`}
+              >
+                <span className="text-2xl">{r.icon}</span>
+                <span className="mt-1 block text-sm font-semibold">{r.title}</span>
+                <span className="text-xs text-ink/60">{r.text}</span>
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label htmlFor="name" className="text-sm font-medium">Full name</label>
+            <input id="name" required placeholder="Your name" value={form.name} onChange={(e) => update("name", e.target.value)} className={input} />
+          </div>
+          <div>
+            <label htmlFor="email" className="text-sm font-medium">Email</label>
+            <input id="email" type="email" required placeholder="you@example.com" value={form.email} onChange={(e) => update("email", e.target.value)} className={input} />
+          </div>
         </div>
+
         <div>
-          <label htmlFor="email" className="text-sm font-medium">Email</label>
-          <input id="email" type="email" required value={form.email} onChange={(e) => update("email", e.target.value)} className={input} />
+          <label htmlFor="image" className="text-sm font-medium">Photo URL <span className="text-ink/50">(optional)</span></label>
+          <input id="image" type="url" placeholder="https://..." value={form.image} onChange={(e) => update("image", e.target.value)} className={input} />
         </div>
-        <div>
-          <label htmlFor="image" className="text-sm font-medium">Photo URL</label>
-          <input id="image" type="url" value={form.image} onChange={(e) => update("image", e.target.value)} className={input} />
-        </div>
+
         <div>
           <label htmlFor="password" className="text-sm font-medium">Password</label>
-          <input id="password" type="password" required value={form.password} onChange={(e) => update("password", e.target.value)} className={input} />
-          {passwordError && <p className="mt-1 text-sm text-red-600">{passwordError}</p>}
+          <PasswordInput
+            id="password"
+            placeholder="Create a password"
+            value={form.password}
+            onChange={(v) => update("password", v)}
+            className={input}
+          />
+          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+            {rules.map((r) => (
+              <li key={r.label} className={r.ok ? "text-green-700" : "text-ink/50"}>
+                {r.ok ? "✓" : "○"} {r.label}
+              </li>
+            ))}
+          </ul>
         </div>
-        <div>
-          <label htmlFor="role" className="text-sm font-medium">I want to join as</label>
-          <select id="role" value={form.role} onChange={(e) => update("role", e.target.value)} className={input}>
-            <option value="customer">Normal User</option>
-            <option value="manager">Store Manager</option>
-          </select>
-        </div>
+
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-full bg-accent px-6 py-3 font-semibold text-white disabled:opacity-60"
+          className="w-full rounded-full bg-accent px-6 py-3 font-semibold text-white shadow-md transition hover:brightness-110 disabled:opacity-60"
         >
-          {loading ? "Creating..." : "Register"}
+          {loading ? "Creating account..." : "Create account"}
         </button>
       </form>
 
-      <div className="my-5 text-center text-sm text-ink/60">or</div>
-      <GoogleButton redirect={safeRedirect ?? "/dashboard"} />
-
       <p className="mt-6 text-center text-sm">
         Already have an account?{" "}
-        <Link href="/login" className="font-semibold text-accent hover:underline">Login</Link>
+        <Link
+          href={safeRedirect ? `/login?redirect=${encodeURIComponent(safeRedirect)}` : "/login"}
+          className="font-semibold text-accent hover:underline"
+        >
+          Login
+        </Link>
       </p>
-    </div>
+    </AuthShell>
   );
 }
