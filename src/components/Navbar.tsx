@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
 import { dashboardPath } from "@/lib/roles";
 import { useCart } from "@/context/CartContext";
+
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -17,6 +18,28 @@ export default function Navbar() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const profileRef = useRef<HTMLDivElement>(null);
+
+
+  useEffect(() => {
+    if (!profileOpen) return;
+
+    function handleOutside(e: MouseEvent) {
+      if (profileRef.current && !profileRef.current.contains(e.target as Node)) {
+        setProfileOpen(false);
+      }
+    }
+    function handleEsc(e: KeyboardEvent) {
+      if (e.key === "Escape") setProfileOpen(false);
+    }
+
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleEsc);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleEsc);
+    };
+  }, [profileOpen]);
 
   const links = [
     { href: "/", label: "Home" },
@@ -26,9 +49,9 @@ export default function Navbar() {
       : isPending
         ? []
         : [
-            { href: "/login", label: "Login" },
-            { href: "/register", label: "Register" },
-          ]),
+          { href: "/login", label: "Login" },
+          { href: "/register", label: "Register" },
+        ]),
   ];
 
   async function handleLogout() {
@@ -66,7 +89,7 @@ export default function Navbar() {
           </Link>
 
           {user && (
-            <div className="relative">
+            <div className="relative" ref={profileRef}>
               <button
                 type="button"
                 onClick={() => setProfileOpen(!profileOpen)}
