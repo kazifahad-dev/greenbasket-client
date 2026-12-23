@@ -63,9 +63,9 @@ export default function CheckoutPage() {
           paymentMethod,
         },
       });
-      clear();
 
       if (paymentMethod === "COD") {
+        clear();
         toast.success("অর্ডার সফল হয়েছে");
         router.push("/payment/cod");
         return;
@@ -78,6 +78,7 @@ export default function CheckoutPage() {
         });
         window.location.href = pay.url;
       } catch (err) {
+        clear(); // অর্ডার তৈরি হয়ে গেছে, My Orders থেকে Pay Now করা যাবে
         toast.error(err instanceof Error ? err.message : "পেমেন্ট শুরু করা যায়নি");
         router.push("/payment/fail");
       }
