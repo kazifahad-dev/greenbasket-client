@@ -1,5 +1,6 @@
 "use client";
 
+import Skeleton from "@/components/dashboard/Skeleton";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
@@ -49,7 +50,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
   }, [isPending, user, role, pathname, router]);
 
   if (isPending || !user) {
-    return <div className="p-10 text-center text-ink/60">Loading dashboard...</div>;
+    return <Skeleton rows={6} />;
   }
 
   const items = menus[role] ?? menus.customer;

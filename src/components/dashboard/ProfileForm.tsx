@@ -1,5 +1,6 @@
 "use client";
 
+import Skeleton from "@/components/dashboard/Skeleton";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
@@ -12,7 +13,7 @@ export default function ProfileForm() {
   const [image, setImage] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
-  if (isPending || !user) return <p className="text-ink/60">Loading...</p>;
+  if (isPending || !user) return <Skeleton />;
 
   const nameValue = name ?? user.name;
   const imageValue = image ?? user.image ?? "";

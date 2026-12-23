@@ -1,5 +1,6 @@
 "use client";
 
+import Skeleton from "@/components/dashboard/Skeleton";
 import Link from "next/link";
 import { useState } from "react";
 import ProductForm from "@/components/dashboard/ProductForm";
@@ -16,7 +17,7 @@ export default function AddProductPage() {
 
       <div className="mt-6 max-w-3xl rounded-2xl bg-white p-6 shadow-sm">
         {loading ? (
-          <p className="text-ink/60">Loading...</p>
+          <Skeleton />
         ) : !store ? (
           <div className="py-8 text-center">
             <p className="text-lg font-semibold">পণ্য যোগ করতে আগে store তৈরি করুন</p>

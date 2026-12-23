@@ -1,5 +1,6 @@
 "use client";
 
+import Skeleton from "@/components/dashboard/Skeleton";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { api } from "@/lib/api";
@@ -25,7 +26,7 @@ export default function ManageCategoriesPage() {
     try {
       setImage(await uploadImage(file));
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "ছবি আপলোড করা যায়নি");
+      toast.error(err instanceof Error ? err.message : "Image upload failed");
     }
     setBusy(false);
   }
@@ -35,12 +36,12 @@ export default function ManageCategoriesPage() {
     setBusy(true);
     try {
       await api("/api/categories", { method: "POST", body: { name: name.trim(), image } });
-      toast.success("Category যোগ হয়েছে");
+      toast.success("Category added");
       setName("");
       setImage("");
       setVersion((v) => v + 1);
     } catch (err) {
-      toast.error(err instanceof Error ? err.message : "যোগ করা যায়নি");
+      toast.error(err instanceof Error ? err.message : "Couldn't added");
     }
     setBusy(false);
   }
@@ -84,11 +85,11 @@ export default function ManageCategoriesPage() {
 
       <div className="mt-8 overflow-x-auto rounded-2xl bg-white shadow-sm">
         {loading ? (
-          <p className="p-6 text-ink/60">Loading...</p>
+          <Skeleton />
         ) : categories.length === 0 ? (
           <p className="p-12 text-center">এখনো কোনো category নেই। উপরের ফর্ম থেকে যোগ করুন।</p>
         ) : (
-          <table className="w-full min-w-[32rem] text-left text-sm">
+          <table className="w-full min-w-lg text-left text-sm">
             <thead className="border-b border-primary/10 text-ink/60">
               <tr>
                 <th className="p-4">Category</th>

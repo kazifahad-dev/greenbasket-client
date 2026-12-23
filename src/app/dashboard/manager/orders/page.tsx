@@ -1,5 +1,6 @@
 "use client";
 
+import Skeleton from "@/components/dashboard/Skeleton";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import StatusBadge from "@/components/dashboard/StatusBadge";
@@ -50,11 +51,11 @@ export default function ManageOrdersPage() {
 
       <div className="mt-6 overflow-x-auto rounded-2xl bg-white shadow-sm">
         {loading ? (
-          <p className="p-6 text-ink/60">Loading...</p>
+          <Skeleton />
         ) : orders.length === 0 ? (
           <p className="p-12 text-center">এখনো কোনো অর্ডার আসেনি।</p>
         ) : (
-          <table className="w-full min-w-[60rem] text-left text-sm">
+          <table className="w-full min-w-240 text-left text-sm">
             <thead className="border-b border-primary/10 text-ink/60">
               <tr>
                 <th className="p-4">Order No.</th>

@@ -1,5 +1,6 @@
 "use client";
 
+import Skeleton from "@/components/dashboard/Skeleton";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import ProductForm from "@/components/dashboard/ProductForm";
@@ -95,7 +96,7 @@ export default function MyStorePage() {
     }
   }
 
-  if (storeRes.loading) return <p className="text-ink/60">Loading...</p>;
+  if (storeRes.loading) return <Skeleton rows={6} />;
 
   return (
     <div>
@@ -111,11 +112,11 @@ export default function MyStorePage() {
           <h2 className="mt-10 text-xl font-bold text-primary">Products</h2>
           <div className="mt-4 overflow-x-auto rounded-2xl bg-white shadow-sm">
             {productsRes.loading ? (
-              <p className="p-6 text-ink/60">Loading...</p>
+              <Skeleton />
             ) : products.length === 0 ? (
               <p className="p-10 text-center">এখনো কোনো পণ্য নেই। Add Products থেকে যোগ করুন।</p>
             ) : (
-              <table className="w-full min-w-[48rem] text-left text-sm">
+              <table className="w-full min-w-3xl text-left text-sm">
                 <thead className="border-b border-primary/10 text-ink/60">
                   <tr>
                     <th className="p-4">Product</th>

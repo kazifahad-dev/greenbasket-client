@@ -1,5 +1,6 @@
 "use client";
 
+import Skeleton from "@/components/dashboard/Skeleton";
 import { useState } from "react";
 import StatusBadge from "@/components/dashboard/StatusBadge";
 import { useFetch } from "@/lib/useFetch";
@@ -44,11 +45,11 @@ export default function TransactionsPage() {
 
       <div className="mt-6 overflow-x-auto rounded-2xl bg-white shadow-sm">
         {loading ? (
-          <p className="p-6 text-ink/60">Loading...</p>
+          <Skeleton />
         ) : rows.length === 0 ? (
           <p className="p-12 text-center">কোনো transaction পাওয়া যায়নি।</p>
         ) : (
-          <table className="w-full min-w-[56rem] text-left text-sm">
+          <table className="w-full min-w-4xl text-left text-sm">
             <thead className="border-b border-primary/10 text-ink/60">
               <tr>
                 <th className="p-4">Order No.</th>

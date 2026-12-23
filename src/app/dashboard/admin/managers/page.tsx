@@ -1,5 +1,6 @@
 "use client";
 
+import Skeleton from "@/components/dashboard/Skeleton";
 import { useState } from "react";
 import toast from "react-hot-toast";
 import { api } from "@/lib/api";
@@ -38,11 +39,11 @@ export default function ManageManagersPage() {
 
       <div className="mt-6 overflow-x-auto rounded-2xl bg-white shadow-sm">
         {loading ? (
-          <p className="p-6 text-ink/60">Loading...</p>
+          <Skeleton />
         ) : managers.length === 0 ? (
           <p className="p-12 text-center">এখনো কোনো Store Manager নেই।</p>
         ) : (
-          <table className="w-full min-w-[44rem] text-left text-sm">
+          <table className="w-full min-w-176 text-left text-sm">
             <thead className="border-b border-primary/10 text-ink/60">
               <tr>
                 <th className="p-4">Manager</th>
