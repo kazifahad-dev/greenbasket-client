@@ -1,6 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import Skeleton from "@/components/dashboard/Skeleton";
+import StatCard from "@/components/dashboard/StatCard";
+import StatsCharts from "@/components/dashboard/StatsCharts";
 import { useFetch } from "@/lib/useFetch";
 
 type RecentOrder = {
@@ -18,6 +21,8 @@ type CustomerStats = {
   completedOrders: number;
   cancelledOrders: number;
   recentOrders: RecentOrder[];
+  byStatus: { status: string; count: number }[];
+  monthlySales: { month: string; total: number }[];
 };
 
 export default function CustomerOverview() {
@@ -39,16 +44,24 @@ export default function CustomerOverview() {
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map((c) => (
-          <div key={c.label} className="rounded-2xl bg-white p-6 shadow-sm">
-            <p className="text-sm text-ink/60">{c.label}</p>
-            <p className="mt-2 text-3xl font-bold text-primary">{loading ? "…" : c.value ?? 0}</p>
-          </div>
+          <StatCard key={c.label} label={c.label} value={c.value} loading={loading} />
         ))}
       </div>
 
+      {stats && (
+        <StatsCharts
+          byStatus={stats.byStatus}
+          monthlySales={stats.monthlySales}
+          salesTitle="Monthly spending (৳)"
+          salesName="Spent"
+        />
+      )}
+
       <h2 className="mt-10 text-xl font-bold text-primary">Recent Orders</h2>
       <div className="mt-4 overflow-x-auto rounded-2xl bg-white shadow-sm">
-        {!loading && !stats?.recentOrders.length ? (
+        {loading ? (
+          <Skeleton />
+        ) : !stats?.recentOrders.length ? (
           <div className="p-10 text-center">
             <p className="font-semibold">এখনো কোনো অর্ডার নেই</p>
             <Link href="/shop" className="mt-4 inline-block rounded-full bg-accent px-6 py-2 font-semibold text-white">
@@ -56,7 +69,7 @@ export default function CustomerOverview() {
             </Link>
           </div>
         ) : (
-          <table className="w-full min-w-[32rem] text-left text-sm">
+          <table className="w-full min-w-lg text-left text-sm">
             <thead className="border-b border-primary/10 text-ink/60">
               <tr>
                 <th className="p-4">Order</th>

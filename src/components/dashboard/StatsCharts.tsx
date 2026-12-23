@@ -5,6 +5,8 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 type Props = {
   byStatus: { status: string; count: number }[];
   monthlySales: { month: string; total: number }[];
+  salesTitle?: string;
+  salesName?: string;
 };
 
 function ChartBox({ title, empty, children }: { title: string; empty: boolean; children: React.ReactNode }) {
@@ -24,7 +26,7 @@ function ChartBox({ title, empty, children }: { title: string; empty: boolean; c
   );
 }
 
-export default function StatsCharts({ byStatus, monthlySales }: Props) {
+export default function StatsCharts({ byStatus, monthlySales, salesTitle = "Monthly sales (৳)", salesName = "Sales" }: Props) {
   return (
     <div className="mt-8 grid gap-6 xl:grid-cols-2">
       <ChartBox title="Orders by status" empty={byStatus.length === 0}>
@@ -37,13 +39,13 @@ export default function StatsCharts({ byStatus, monthlySales }: Props) {
         </BarChart>
       </ChartBox>
 
-      <ChartBox title="Monthly sales (৳)" empty={monthlySales.length === 0}>
+      <ChartBox title={salesTitle} empty={monthlySales.length === 0}>
         <BarChart data={monthlySales}>
           <CartesianGrid strokeDasharray="3 3" vertical={false} />
           <XAxis dataKey="month" tick={{ fontSize: 11 }} />
           <YAxis />
           <Tooltip />
-          <Bar dataKey="total" name="Sales" fill="#c2410c" radius={[6, 6, 0, 0]} />
+          <Bar dataKey="total" name={salesName} fill="#c2410c" radius={[6, 6, 0, 0]} />
         </BarChart>
       </ChartBox>
     </div>
