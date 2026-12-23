@@ -37,8 +37,11 @@ export default function ChatWidget() {
     setLoading(true);
 
     try {
-      // প্রথম স্বাগত বার্তা বাদ দিয়ে শুধু আসল কথোপকথন পাঠানো হয়
-      const history = next.slice(1).map((m) => ({ role: m.role, text: m.text }));
+      
+      const history = next
+        .slice(1)
+        .slice(-10)
+        .map((m) => ({ role: m.role, text: m.text.slice(0, 1000) }));
       const res = await api<{ data: { reply: string; products: Card[] } }>("/api/ai/chat", {
         method: "POST",
         body: { messages: history },
