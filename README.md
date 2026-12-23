@@ -19,8 +19,8 @@ Small grocery shops rarely have their own online store, and customers have no si
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | ADMIN_EMAIL | ADMIN_PASSWORD |
-| Store Manager | MANAGER_EMAIL | MANAGER_PASSWORD |
+| Admin | kazifahad.net@gmail.com | Admin123 |
+| Store Manager | greenbasket@manager.com | Test123 |
 | Customer | Register a new account, or use CUSTOMER_EMAIL / CUSTOMER_PASSWORD | |
 
 SSLCommerz is in **sandbox** mode. Test card: `4111 1111 1111 1111`, expiry `12/26`, CVV `111`, OTP `111111`.
