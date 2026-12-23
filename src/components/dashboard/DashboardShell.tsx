@@ -62,7 +62,7 @@ export default function DashboardShell({ children }: { children: React.ReactNode
           <p className="truncate font-bold text-primary">{user.name}</p>
           <p className="text-sm capitalize text-ink/60">{role}</p>
         </div>
-        <nav className="flex gap-1 overflow-x-auto p-3 md:flex-col">
+        <nav className="flex gap-1 overflow-x-auto p-3 [scrollbar-width:none] md:flex-col [&::-webkit-scrollbar]:hidden">
           {items.map((item) => {
             const active = pathname === item.href;
             return (
