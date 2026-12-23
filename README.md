@@ -17,6 +17,8 @@ Small grocery shops rarely have their own online store, and customers have no si
 
 ## 🔑 Test credentials
 
+Admin and Store Manager demo credentials are provided with the assignment submission. Customers can register a new account.
+
 SSLCommerz is in **sandbox** mode. Test card: `4111 1111 1111 1111`, expiry `12/26`, CVV `111`, OTP `111111`.
 
 ## 👥 User roles
